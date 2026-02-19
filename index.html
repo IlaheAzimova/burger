@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feane</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        li {
+            list-style: none;
+
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Volkhov:ital,wght@0,400;0,700;1,400;1,700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+    </style>
+</head>
+
+<body>
+    <h1 style="font-family: 'Dancing Script';" class="text-[2.5rem] text-center text-[text-[#0c0c0c] font-bold mt-10">
+        Our menu
+    </h1>
+    <div class="flex">
+        <ul class="flex mx-auto gap-10 text-[#0c0c0c] text-[1rem] mt-10">
+            <li><a href="" class="bg-[#222831] text-[#fff] py-3 px-6 rounded-3xl">All</a></li>
+            <li><a href="" class="hover:bg-[#222831] hover:text-[#fff] hover:py-3 hover:px-6 rounded-3xl">Burger</a>
+            </li>
+            <li><a href="" class="hover:bg-[#222831] hover:text-[#fff] hover:py-3 hover:px-6 rounded-3xl">Pizza</a></li>
+            <li><a href="" class="hover:bg-[#222831] hover:text-[#fff] hover:py-3 hover:px-6 rounded-3xl">Pasta</a></li>
+            <li><a href="" class="hover:bg-[#222831] hover:text-[#fff] hover:py-3 hover:px-6 rounded-3xl">Fries</a></li>
+        </ul>
+    </div>
+    <div class="cards mt-15 flex flex-col gap-10 " id="cards">
+
+    </div>
+    <script>
+        const cards = document.getElementById('cards')
+        class Yemek {
+            constructor(img, title, pr) {
+                this.img = img
+                this.title = title
+                this.pr = pr
+            }
+            showYe() {
+                return `
+                <div class="card w-[400px]  bg-[#222831] rounded-3xl overflow-hidden mx-auto ">
+            <div class="img">
+                <img src="${this.img}" alt="" class="bg-[#f1f2f3] rounded-3xl object-cover w-full">
+            </div>
+            <div class="details text-[#fff] w-[80%] mx-auto  flex flex-col gap-4 py-5">
+                <h4 class="text-[1.25rem] font-[600] mt-5">${this.title}</h4>
+                <p>
+                    Veniam debitis quaerat officiis quasi cupiditate quo, quisquam velit, magnam voluptatem repellendus
+                    sed eaque
+                </p>
+                <div class="flex items-center justify-between">
+                    <span>${this.pr}</span>
+                    <div class="bg-[#ffbe33] p-2 rounded-[100%]">
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>`
+            }
+
+
+        }
+        let allYmk = [
+            new Yemek('f1.png', 'Delicious Pizza', '$20'),
+            new Yemek('f2.png', 'Delicious Burger', '$20'),
+            new Yemek('f3.png', 'Delicious Pizza', '$20'),
+            new Yemek('f4.png', 'Delicious Pasta', '$20'),
+            new Yemek('f5.png', 'Delicious Fries', '$20'),
+            new Yemek('f6.png', 'Delicious Pizza', '$20'),
+            new Yemek('f7.png', 'Tasty Burger', '$20'),
+            new Yemek('f8.png', 'Tasty Burger', '$20'),
+            new Yemek('f9.png', 'Delicious Pasta', '$20'),
+
+        ]
+        for (let i = 0; i < allYmk.length; i++) {
+            cards.innerHTML += `<li>${allYmk[i].showYe()}</li>`
+        }
+
+    </script>
+
+</body>
+
+</html>
